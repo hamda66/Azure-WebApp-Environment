@@ -32,15 +32,14 @@ cluster_setting {
 
 }
 
-#change region to India South, UK South, Australia, US Central
-
+#change region to India South, UK South, Australia, US Central for service plan to work
 resource "azurerm_service_plan" "service_plan" {
   name = "Service_plan6666686"
   resource_group_name = azurerm_resource_group.rg.name
   location = var.location
   per_site_scaling_enabled = true
 
-  //worker_count = 4
+  
   app_service_environment_id = azurerm_app_service_environment_v3.app_env1.id
 
   sku_name = "I3v2"
